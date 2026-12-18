@@ -1,4 +1,4 @@
-# Meeting Cue Studio 4.2
+# Meeting Cue Studio 4.2.1
 
 [**Download the Windows installer**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe) · [Releases and checksums](https://github.com/digsarab112/MeetingCueStudio/releases/latest)
 
@@ -7,6 +7,8 @@ Meeting Cue Studio combines scrolling speaker notes with live questions and sugg
 ## Updating and recovering audio
 
 **Already on 4.1?** Close Studio and run the latest installer once. You can keep your settings, files and saved API key. From version 4.2, click **Check for updates** at the top of the main window. Confirm **Install and restart**. Studio checks the release signature and the installer’s SHA-256 before installation.
+
+**Google Meet** · Choose the browser running the call, for example Chrome. A different app such as Telegram only hears calls inside that app. With **All system audio**, Studio can follow an active playback device if the original stream is silent. This mode can include unrelated audio. In other modes, Studio suggests an active output and lets you confirm the change.
 
 **No audio?** Play sound in the meeting app, click **Test audio** and watch the meter. Choose **Compatibility** for the default Windows output or select the headphones or speakers used by the call. In a live session, click **Audio** or **Choose audio** to change the source without losing earlier answers. If a specific app closes, select the reopened app.
 
@@ -25,6 +27,8 @@ Your key is stored locally in Windows Credential Manager. A saved Studio key is 
 ## Русский
 
 **Обновление с 4.1.** Закройте программу и один раз запустите новый установщик. Настройки, документы и сохранённый ключ API останутся на месте. Начиная с версии 4.2 нажмите **Проверить обновления** в главном окне, затем **Обновить и перезапустить**. Программа проверит подпись сведений о выпуске и контрольную сумму установщика.
+
+**Google Meet** · Выберите браузер со звонком, например Chrome. Если выбран Telegram, слышно только это приложение. В режиме **Весь звук ПК** программа может автоматически переключиться на активный выход при отсутствии сигнала. В этом режиме могут быть слышны посторонние звуки. В остальных режимах программа предложит выход и дождётся вашего подтверждения.
 
 **Нет звука?** Включите звук встречи, нажмите **Тест звука** и проверьте индикатор. Выберите **Совместимость** для основного выхода Windows или укажите нужные наушники либо динамики. Во время встречи нажмите **Звук** или **Выбрать звук** и смените источник. История ответов сохранится.
 
