@@ -1,8 +1,10 @@
-# Meeting Cue Studio 4.2.1
+# Meeting Cue Studio 4.2.2
 
 [**Download the Windows installer**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe) · [Releases and checksums](https://github.com/digsarab112/MeetingCueStudio/releases/latest)
 
 Meeting Cue Studio combines scrolling speaker notes with live questions and suggested answers based on a document you choose. The interface is available in Russian and English.
+
+**Shorter answers in 4.2.2** · Studio starts with a direct answer in everyday language and usually stops after one or two sentences. Follow-ups focus on the new point. New installations default to two sentences. To change the limit, expand **Models, answer length and reading speed → Answer length**. Upgrading keeps the saved limit.
 
 ## Updating and recovering audio
 
@@ -25,6 +27,8 @@ Compatibility and named outputs include all applications playing through that ou
 Your key is stored locally in Windows Credential Manager. A saved Studio key is reused automatically. During a live session, selected playback audio, questions, short conversation context and relevant excerpts are sent directly to OpenAI. The installer contains no shared account, personal files or API credits.
 
 ## Русский
+
+**Короткие ответы в 4.2.2** · Обычно достаточно одного или двух предложений простыми словами. При уточнении программа отвечает по существу, без повтора предыдущего ответа. При первой установке выбрано до двух предложений. Изменить предел можно в разделе **Модели, длина ответа и скорость чтения → Длина ответа**. При обновлении ваш выбор сохранится.
 
 **Обновление с 4.1.** Закройте программу и один раз запустите новый установщик. Настройки, документы и сохранённый ключ API останутся на месте. Начиная с версии 4.2 нажмите **Проверить обновления** в главном окне, затем **Обновить и перезапустить**. Программа проверит подпись сведений о выпуске и контрольную сумму установщика.
 
