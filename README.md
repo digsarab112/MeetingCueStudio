@@ -1,10 +1,18 @@
-# Meeting Cue Studio 4.1
+# Meeting Cue Studio 4.2
 
 [**Download the Windows installer**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe) · [Releases and checksums](https://github.com/digsarab112/MeetingCueStudio/releases/latest)
 
 Meeting Cue Studio combines scrolling speaker notes with live questions and suggested answers based on a document you choose. The interface is available in Russian and English.
 
-## Windows 11 · x64
+## Updating and recovering audio
+
+**Already on 4.1?** Close Studio and run the latest installer once. You can keep your settings, files and saved API key. From version 4.2, click **Check for updates** at the top of the main window. Confirm **Install and restart**. Studio checks the release signature and the installer’s SHA-256 before installation.
+
+**No audio?** Play sound in the meeting app, click **Test audio** and watch the meter. Choose **Compatibility** for the default Windows output or select the headphones or speakers used by the call. In a live session, click **Audio** or **Choose audio** to change the source without losing earlier answers. If a specific app closes, select the reopened app.
+
+Compatibility and named outputs include all applications playing through that output. Mute unrelated sources first. The microphone is never selected. Some Windows versions offer only output capture.
+
+## Windows · x64
 
 1. Run **MeetingCueStudio-Setup.exe**. It installs for your Windows account, adds Desktop and Start menu shortcuts and includes the .NET desktop runtime. This build is unsigned. Windows may display an unknown publisher warning. Check the source and SHA-256 in the release before running it.
 2. Select **English** or **Русский** at the top right. For live answers, add your own [OpenAI project key](https://platform.openai.com/api-keys) once. A funded API account is required. Model access and usage charges depend on your project. Reader preview and the local sound check work offline.
@@ -15,6 +23,12 @@ Meeting Cue Studio combines scrolling speaker notes with live questions and sugg
 Your key is stored locally in Windows Credential Manager. A saved Studio key is reused automatically. During a live session, selected playback audio, questions, short conversation context and relevant excerpts are sent directly to OpenAI. The installer contains no shared account, personal files or API credits.
 
 ## Русский
+
+**Обновление с 4.1.** Закройте программу и один раз запустите новый установщик. Настройки, документы и сохранённый ключ API останутся на месте. Начиная с версии 4.2 нажмите **Проверить обновления** в главном окне, затем **Обновить и перезапустить**. Программа проверит подпись сведений о выпуске и контрольную сумму установщика.
+
+**Нет звука?** Включите звук встречи, нажмите **Тест звука** и проверьте индикатор. Выберите **Совместимость** для основного выхода Windows или укажите нужные наушники либо динамики. Во время встречи нажмите **Звук** или **Выбрать звук** и смените источник. История ответов сохранится.
+
+В режиме совместимости и при выборе конкретного выхода слышны все приложения на этом выходе. Заранее отключите посторонние звуки. Микрофон не используется.
 
 [**Скачать установщик для Windows**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe)
 
