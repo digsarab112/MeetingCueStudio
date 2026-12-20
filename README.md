@@ -1,8 +1,12 @@
-# Meeting Cue Studio 4.3.0
+# Meeting Cue Studio 4.3.1
 
 [**Download the Windows installer**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe) · [Releases and checksums](https://github.com/digsarab112/MeetingCueStudio/releases/latest)
 
 Meeting Cue Studio combines a scrolling reader with live questions and suggested answers based on a document you choose. The interface is available in English and Russian.
+
+**New in 4.3.1** · Studio now keeps the standard arrow pointer over its controls and while you drag the window. Your Windows mouse settings stay unchanged.
+
+**Manual scrolling** · The reader stays still when you open it or switch back. Drag the text, use the mouse wheel or trackpad, or click **↑** and **↓** to move one line at a time. Choose **Auto** or press **F7** only if you want automatic scrolling. Moving the text yourself stops it.
 
 ## Write your speech and repeat a question
 
@@ -39,6 +43,10 @@ Your key is stored locally in Windows Credential Manager. A saved Studio key is 
 ## Русский
 
 [**Скачать установщик для Windows**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe)
+
+**Новое в 4.3.1** · При работе с элементами управления и перетаскивании окна Studio указатель остаётся обычной стрелкой. Настройки мыши в Windows не меняются.
+
+**Ручная прокрутка** · Когда вы открываете суфлёр или возвращаетесь к нему, текст остаётся на месте. Перетаскивайте текст, используйте колесо мыши или тачпад. Кнопки **↑** и **↓** сдвигают текст на одну строку. Для автоматической прокрутки нажмите **Авто** или **F7**. Прокрутка вручную отключает автоматическую.
 
 Нажмите **Написать речь**, чтобы открыть пустую страницу. Введите или вставьте свой текст. Пишите подряд или разделите речь на части кнопкой **+ Слайд**. Нажмите **Сохранить для суфлёра** или **Ctrl + S**, чтобы сохранить копию на компьютере. Для правки откройте **Изменить текст**. Для репетиции нажмите **Проверить суфлёр**. Интернет, ключ API и микрофон не нужны. Исходная презентация останется без изменений.
 
