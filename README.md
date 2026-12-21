@@ -1,10 +1,12 @@
-# Meeting Cue Studio 4.3.1
+# Meeting Cue Studio 4.3.2
 
 [**Download the Windows installer**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe) · [Releases and checksums](https://github.com/digsarab112/MeetingCueStudio/releases/latest)
 
-Meeting Cue Studio combines a scrolling reader with live questions and suggested answers based on a document you choose. The interface is available in English and Russian.
+Meeting Cue Studio combines a presentation reader with live questions and suggested answers. You can use your slides or speech, a reference document, or both. The interface is available in English and Russian.
 
-**New in 4.3.1** · Studio now keeps the standard arrow pointer over its controls and while you drag the window. Your Windows mouse settings stay unchanged.
+**New in 4.3.2** · Studio can use the text of your slides or speech to answer questions. For a simple question like “How many people took part?” a few words can be enough, such as “24 students.” The microphone button stays visibly pressed while you hold it or your chosen key.
+
+**Moving the window** · Drag the CUE header to move the reader or Q&A window without opening Windows Snap layouts. The pointer stays an arrow. Studio leaves your Windows mouse settings unchanged.
 
 **Manual scrolling** · The reader stays still when you open it or switch back. Drag the text, use the mouse wheel or trackpad, or click **↑** and **↓** to move one line at a time. Choose **Auto** or press **F7** only if you want automatic scrolling. Moving the text yourself stops it.
 
@@ -12,9 +14,13 @@ Meeting Cue Studio combines a scrolling reader with live questions and suggested
 
 **Write my speech** opens a blank page. Type or paste what you want to say. Use **+ Slide** to mark a slide or write continuously. Click **Save for reader** or press **Ctrl + S** to save a local copy. Use **Edit script** to revise an existing text. **Preview reader** lets you rehearse offline without a key or a microphone. The original presentation stays unchanged.
 
-**Repeat a question by voice** lets you choose a shortcut before the session. The default is **F8**. You can also choose **Button only**. During a live session, hold your key or the microphone button, repeat the question and release. Studio uses the Windows microphone only while you hold the control. When you release it, microphone capture stops and Studio sends the spoken question to OpenAI for transcription and a suggested answer. If the microphone is unavailable, check Windows microphone permissions or type the question and press Enter.
+**Repeat a question by voice** lets you choose a shortcut before the session. The default is **F8**. You can also choose **Button only**.
 
-Wait for **Mic on** before speaking. Keep the question under 45 seconds. Silence and takes that reach the time limit are discarded. Studio restores the previous meeting audio state and displays the answer in Q&A. Use **F6** to return to your place in the reader.
+1. During a live session, hold your key or the on-screen microphone button. The button stays visibly pressed while the microphone opens and records.
+2. Wait for **Mic on**, then repeat the question in your own words. Keep holding the key or button while you speak.
+3. Release when you finish. The button lifts and microphone capture stops immediately. Studio sends the recording to OpenAI for transcription and a suggested answer, restores the previous meeting audio state and shows the answer in Q&A.
+
+Keep the question under 45 seconds. Silence and takes that reach the time limit are discarded. If the microphone is unavailable, check Windows microphone permissions or type the question and press Enter. Use your view shortcut (**F6** by default) to return to your place in the reader.
 
 Studio does not control your meeting app’s microphone. Other participants can hear you if that app is unmuted.
 
@@ -28,31 +34,39 @@ Studio does not control your meeting app’s microphone. Other participants can 
 
 Compatibility and named outputs include all applications playing through that output. Mute unrelated sources first. Meeting audio capture and **Test audio** do not turn on the microphone. Some Windows versions offer only output capture for meeting audio.
 
-**Short answers** · Studio usually answers in one or two sentences. Follow-ups focus on the new point. New installations default to two sentences. To change the limit, expand **Models, answer length and reading speed → Answer length**. Upgrading keeps your saved limit.
+**Short answers** · For a name, number or date, Studio aims to give just the requested fact. Questions that need an explanation get a short, plain-language answer. Follow-ups focus on the new point. **Models, answer length and reading speed → Answer length** sets an upper limit. New installations default to two sentences. Upgrading keeps your saved limit.
 
 ## Windows · x64
 
 1. Run **MeetingCueStudio-Setup.exe**. It installs for your Windows account, adds Desktop and Start menu shortcuts and includes the .NET desktop runtime. This build has no Authenticode signature. Windows may display an unknown publisher warning. Check the source and SHA-256 in the release before running it.
 2. Select **English** or **Русский** at the top right. For live answers, add your own [OpenAI project key](https://platform.openai.com/api-keys) once. A funded API account is required. Model access and usage charges depend on your project. Reader preview and the local sound check work offline.
-3. Choose a reference document for live answers. You can also use a PPTX or a script for the reader. Studio supports DOCX, TXT, MD and PPTX directly. Searchable PDFs require a separate Python installation with PyMuPDF. In a script file, put slide markers such as `— 01 —` on separate lines.
+3. For live answers, select your presentation or script, your reference document, or both. Studio supports DOCX, TXT, MD and PPTX directly. Searchable PDFs require a separate Python installation with PyMuPDF. In a script file, put slide markers such as `— 01 —` on separate lines.
 4. Choose a playback source and set question and answer languages. Get permission before listening. Audio from other tabs of the chosen app can be included. Share only your presentation window. Windows capture exclusion is not guaranteed on all conferencing software.
 5. Start listening. Automatic mode waits for a completed question. **F2** requests or reveals an answer, **F6** switches views and **F7** pauses or resumes the reader. Hold **F8** to repeat a question. Exit the session to release these shortcuts. Check important details against the original document.
 
-Your key is stored locally in Windows Credential Manager. A saved Studio key is reused automatically. During a live session, selected meeting audio, questions, short conversation context and relevant excerpts are sent directly to OpenAI. Audio from a question you repeat with the microphone is also sent to OpenAI. The installer contains no shared account, personal files or API credits.
+**What stays on this PC** · Writing, saving and previewing a script work locally. Studio stores your key in Windows Credential Manager and reuses it automatically. The installer contains no shared account, personal files or API credits.
+
+**What goes to OpenAI** · During a live session, Studio sends selected meeting audio, questions, a short conversation history and relevant excerpts from the presentation, script or reference document you selected directly to OpenAI. Audio from questions you repeat with the microphone is also sent to OpenAI.
 
 ## Русский
 
 [**Скачать установщик для Windows**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe)
 
-**Новое в 4.3.1** · При работе с элементами управления и перетаскивании окна Studio указатель остаётся обычной стрелкой. Настройки мыши в Windows не меняются.
+**Новое в 4.3.2** · Теперь Studio использует для ответов текст слайдов или вашей речи. На простой вопрос «Сколько человек участвовало?» достаточно ответить «24 студента». Кнопка микрофона выглядит нажатой, пока вы удерживаете её или выбранную клавишу.
+
+**Перемещение окна** · Перетаскивайте окно за заголовок CUE. При перемещении суфлёра или окна вопросов панель макетов Windows не открывается. Указатель остаётся обычной стрелкой. Настройки мыши в Windows не меняются.
 
 **Ручная прокрутка** · Когда вы открываете суфлёр или возвращаетесь к нему, текст остаётся на месте. Перетаскивайте текст, используйте колесо мыши или тачпад. Кнопки **↑** и **↓** сдвигают текст на одну строку. Для автоматической прокрутки нажмите **Авто** или **F7**. Прокрутка вручную отключает автоматическую.
 
 Нажмите **Написать речь**, чтобы открыть пустую страницу. Введите или вставьте свой текст. Пишите подряд или разделите речь на части кнопкой **+ Слайд**. Нажмите **Сохранить для суфлёра** или **Ctrl + S**, чтобы сохранить копию на компьютере. Для правки откройте **Изменить текст**. Для репетиции нажмите **Проверить суфлёр**. Интернет, ключ API и микрофон не нужны. Исходная презентация останется без изменений.
 
-В разделе **Повторить вопрос голосом** выберите удобную клавишу до начала сеанса. По умолчанию это **F8**. Можно выбрать **Только кнопка**. Во время сеанса удерживайте клавишу или кнопку микрофона, произнесите вопрос и отпустите. Программа использует микрофон Windows только при удержании клавиши или кнопки. Как только вы её отпустите, запись остановится и вопрос отправится в OpenAI для распознавания и подготовки ответа. Если микрофон недоступен, проверьте разрешения Windows или введите вопрос вручную и нажмите Enter.
+В разделе **Повторить вопрос голосом** выберите удобную клавишу до начала сеанса. По умолчанию это **F8**. Можно выбрать **Только кнопка**.
 
-Дождитесь надписи **Микрофон вкл.** и произнесите вопрос за время до 45 секунд. Программа не отправляет тишину и записи, достигшие лимита. После отпускания кнопки она вернётся к прежнему режиму прослушивания. Ответ появится в окне вопросов. Нажмите **F6**, чтобы вернуться к тому же месту в тексте.
+1. Во время сеанса нажмите и удерживайте клавишу или кнопку микрофона на экране. Кнопка выглядит нажатой, пока микрофон включается и идёт запись.
+2. Дождитесь надписи **Микрофон вкл.** и повторите вопрос своими словами, продолжая удерживать клавишу или кнопку.
+3. Закончив вопрос, отпустите клавишу или кнопку. Кнопка сразу вернётся в исходное положение, а запись остановится. Studio отправит запись в OpenAI для распознавания и подготовки ответа, восстановит прежний режим прослушивания и покажет ответ в окне вопросов.
+
+Повторите вопрос меньше чем за 45 секунд. Программа не отправляет тишину и записи, достигшие лимита. Если микрофон недоступен, проверьте разрешения Windows или введите вопрос вручную и нажмите Enter. Чтобы вернуться к тому же месту в тексте, нажмите клавишу переключения окон (по умолчанию **F6**).
 
 Программа не управляет микрофоном в приложении для звонков. Если он там включён, участники встречи могут вас слышать.
 
@@ -64,10 +78,14 @@ Your key is stored locally in Windows Credential Manager. A saved Studio key is 
 
 В режиме совместимости и при выборе конкретного выхода слышны все приложения на этом выходе. Заранее отключите посторонние звуки. При прослушивании встречи и проверке звука микрофон автоматически не включается.
 
-**Короткие ответы** · Обычно достаточно одного или двух предложений простыми словами. При уточнении программа отвечает по существу, без повтора предыдущего ответа. При первой установке выбрано до двух предложений. Изменить предел можно в разделе **Модели, длина ответа и скорость чтения → Длина ответа**. При обновлении ваш выбор сохранится.
+**Короткие ответы** · Если спрашивают имя, число или дату, Studio старается назвать только нужный факт. Если требуется объяснение, программа отвечает коротко и простыми словами. При уточнении она сразу переходит к новой детали. В разделе **Модели, длина ответа и скорость чтения → Длина ответа** задаётся верхний предел. При первой установке он равен двум предложениям. При обновлении ваш выбор сохранится.
 
 1. Запустите **MeetingCueStudio-Setup.exe**. Среда .NET включена. Программа добавит ярлыки на рабочий стол и в меню «Пуск». Установщик без подписи Authenticode, поэтому Windows может показать предупреждение. Перед запуском проверьте источник и контрольную сумму SHA-256 на странице выпуска.
 2. Для ответов добавьте свой [ключ OpenAI API](https://platform.openai.com/api-keys) один раз. Расходы оплачиваются с баланса вашего проекта. Ключ сохраняется в диспетчере учётных данных Windows. Для просмотра текста и проверки звука ключ не нужен.
-3. Выберите работу или справочный документ и, при необходимости, презентацию либо текст выступления. Поддерживаются DOCX, TXT, MD и PPTX. Для текстовых PDF нужны Python и PyMuPDF. В файле с текстом выступления укажите номер каждого слайда на отдельной строке, например `— 01 —`.
-4. Выберите приложение со звуком, язык вопросов и язык ответов. Получите согласие участников. При прослушивании программа отправляет звук, вопросы, часть предыдущего диалога и фрагменты документа напрямую в OpenAI. Вопросы, которые вы повторяете через микрофон, также отправляются в OpenAI. Могут быть слышны другие вкладки того же браузера. Показывайте только окно презентации.
+3. Для ответов можно выбрать только презентацию или текст выступления, только работу либо оба источника вместе. Поддерживаются DOCX, TXT, MD и PPTX. Для текстовых PDF нужны Python и PyMuPDF. В файле с текстом выступления укажите номер каждого слайда на отдельной строке, например `— 01 —`.
+4. Выберите приложение со звуком, язык вопросов и язык ответов. Получите согласие участников. Могут быть слышны другие вкладки того же браузера. Показывайте только окно презентации.
 5. Ответы появляются автоматически. **F2** запрашивает или показывает ответ, **F6** переключает текст и вопросы, **F7** останавливает и возобновляет прокрутку. Чтобы повторить вопрос своим голосом, удерживайте **F8**. Проверяйте важные факты по оригиналу.
+
+**На компьютере** · Написание, сохранение и предварительный просмотр текста работают локально. Studio хранит ключ в диспетчере учётных данных Windows и автоматически использует его при следующем запуске.
+
+**Что отправляется в OpenAI** · Во время сеанса Studio передаёт напрямую в OpenAI звук из выбранного источника, вопросы, часть предыдущего диалога и подходящие фрагменты выбранной презентации, текста выступления или работы. Записи вопросов, которые вы повторяете через микрофон, также отправляются в OpenAI.
