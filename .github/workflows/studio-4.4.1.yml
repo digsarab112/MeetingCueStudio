@@ -1,4 +1,4 @@
-name: Attach verified Studio 4.4.1 installer
+name: Check Studio 4.4.1 on Windows and attach verified files
 on:
   push:
     branches: ['dist/4.4.1']
@@ -6,22 +6,55 @@ on:
 permissions:
   contents: write
 jobs:
-  attach:
+  windows:
     if: github.repository == 'digsarab112/MeetingCueStudio'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: windows-latest
+    timeout-minutes: 6
     steps:
-      - name: Verify the public distribution files
-        shell: bash
+      - name: Verify the pinned installer and its checksum
+        shell: pwsh
         run: |
-          set -euo pipefail
-          curl --fail --location --retry 2 -o MeetingCueStudio-Setup.exe 'https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.exe'
-          echo '450f0ec32380d0e0578d82f5f0919d50b2a50a2fee6ebe1666a7fde60dd2e8b6  MeetingCueStudio-Setup.exe' > MeetingCueStudio-Setup.sha256
-          sha256sum -c MeetingCueStudio-Setup.sha256
-      - name: Attach files only to the pending draft
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.exe'
+          curl.exe --fail --location --retry 2 -o MeetingCueStudio-Setup.exe $url
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          $sha = '450f0ec32380d0e0578d82f5f0919d50b2a50a2fee6ebe1666a7fde60dd2e8b6'
+          if ((Get-FileHash MeetingCueStudio-Setup.exe -Algorithm SHA256).Hash -ne $sha) { throw 'Unexpected installer hash' }
+          [IO.File]::WriteAllText("$pwd/MeetingCueStudio-Setup.sha256", "$sha  MeetingCueStudio-Setup.exe`n", [Text.UTF8Encoding]::new($false))
+      - name: Test installation twice and check both Windows shortcuts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP StudioTest
+          $setup = Get-Item .\MeetingCueStudio-Setup.exe
+          if ($setup.VersionInfo.FileVersion -ne '4.4.1.0' -or $setup.VersionInfo.ProductName -ne 'Meeting Cue Studio') { throw 'Unexpected version' }
+          foreach ($trial in 1,2) {
+            $process = Start-Process $setup.FullName -ArgumentList '--verify',('"' + $root + '"') -PassThru -Wait
+            if ($process.ExitCode -ne 0) { throw "Setup failed on run $trial" }
+            $targets = @(Get-ChildItem "$root/Local/Programs/MeetingCueStudio/*/MeetingCueStudio.exe")
+            if ($targets.Count -ne 1) { throw 'Missing or duplicate installation' }
+            $shell = New-Object -ComObject WScript.Shell
+            foreach ($folder in 'Desktop','Programs') {
+              $link = Get-Item "$root/$folder/Meeting Cue Studio.lnk"
+              if ($shell.CreateShortcut($link.FullName).TargetPath -ne $targets[0].FullName) { throw 'Incorrect link' }
+            }
+            Write-Host "Verified 4.4.1 installation $trial and both shortcuts."
+          }
+      - name: Attach any missing files to the designated release
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: pwsh
         run: |
-          set -euo pipefail
-          test "$(gh api repos/digsarab112/MeetingCueStudio/releases/504129096 --jq '.tag_name, .draft' | paste -sd' ')" = "v4.4.1 true"
-          gh release upload v4.4.1 --repo digsarab112/MeetingCueStudio MeetingCueStudio-Setup.exe MeetingCueStudio-Setup.sha256
+          $ErrorActionPreference = 'Stop'
+          $r = gh api repos/digsarab112/MeetingCueStudio/releases/504129096 | ConvertFrom-Json
+          if ($r.tag_name -ne 'v4.4.1') { throw 'Unexpected release' }
+          foreach ($path in 'MeetingCueStudio-Setup.exe','MeetingCueStudio-Setup.sha256') {
+            $hash = (Get-FileHash $path -Algorithm SHA256).Hash
+            $asset = $r.assets | Where-Object name -eq $path
+            if ($asset) {
+              if ($asset.digest -ne "sha256:$hash") { throw 'Asset mismatch' }
+              continue
+            }
+            gh release upload v4.4.1 $path --repo digsarab112/MeetingCueStudio
+            if ($LASTEXITCODE) { throw 'Release asset upload failed' }
+          }
