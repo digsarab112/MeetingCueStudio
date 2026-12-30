@@ -1,0 +1,27 @@
+name: Attach verified Studio 4.4.1 installer
+on:
+  push:
+    branches: ['dist/4.4.1']
+    paths: ['.github/workflows/studio-4.4.1.yml']
+permissions:
+  contents: write
+jobs:
+  attach:
+    if: github.repository == 'digsarab112/MeetingCueStudio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the public distribution files
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 -o MeetingCueStudio-Setup.exe 'https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.exe'
+          echo '450f0ec32380d0e0578d82f5f0919d50b2a50a2fee6ebe1666a7fde60dd2e8b6  MeetingCueStudio-Setup.exe' > MeetingCueStudio-Setup.sha256
+          sha256sum -c MeetingCueStudio-Setup.sha256
+      - name: Attach files only to the pending draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/digsarab112/MeetingCueStudio/releases/504129096 --jq '.tag_name, .draft' | paste -sd' ')" = "v4.4.1 true"
+          gh release upload v4.4.1 --repo digsarab112/MeetingCueStudio MeetingCueStudio-Setup.exe MeetingCueStudio-Setup.sha256
