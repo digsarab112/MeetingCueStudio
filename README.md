@@ -1,10 +1,12 @@
-# Meeting Cue Studio 4.3.2
+# Meeting Cue Studio 4.4.1
 
-[**Download the Windows installer**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe) · [Releases and checksums](https://github.com/digsarab112/MeetingCueStudio/releases/latest)
+[**Download the Windows installer**](https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.exe) · [SHA-256](https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.sha256) · [Releases](https://github.com/digsarab112/MeetingCueStudio/releases)
 
 Meeting Cue Studio combines a presentation reader with live questions and suggested answers. You can use your slides or speech, a reference document, or both. The interface is available in English and Russian.
 
-**New in 4.3.2** · Studio can use the text of your slides or speech to answer questions. For a simple question like “How many people took part?” a few words can be enough, such as “24 students.” The microphone button stays visibly pressed while you hold it or your chosen key.
+**English website meetings in 4.4.1** · Choose **RWI Basketball** beside **Session files**. Studio listens for English questions and suggests short English replies for the website developer. **Preview reader** opens 17 topics offline. The snapshot covers registration, pricing, schedules, tournaments and questions for the club. Check details before a meeting. **Edit brief** saves changes locally. **Use my files** brings back your documents and regular language settings.
+
+**Answers from your slides** · Studio can use the text of your slides or speech to answer questions. For a simple question like “How many people took part?” a few words can be enough, such as “24 students.” The microphone button stays visibly pressed while you hold it or your chosen key.
 
 **Moving the window** · Drag the CUE header to move the reader or Q&A window without opening Windows Snap layouts. The pointer stays an arrow. Studio leaves your Windows mouse settings unchanged.
 
@@ -26,7 +28,7 @@ Studio does not control your meeting app’s microphone. Other participants can 
 
 ## Updating and recovering audio
 
-**Already on 4.1?** Close Studio and run the latest installer once. You can keep your settings, files and saved API key. From version 4.2, click **Check for updates** at the top of the main window. Confirm **Install and restart**. Studio checks the release metadata signature and the installer’s SHA-256 before installation.
+**Install 4.4.1 manually.** Close Studio, download the installer above and run it once. Your settings, files and saved API key stay on your PC. **Check for updates** uses the signed update channel, which does not offer this manual release.
 
 **Google Meet** · Choose the browser running the call, for example Chrome. A different app such as Telegram only hears calls inside that app. With **All system audio**, Studio can follow an active playback device if the original stream is silent. This mode can include unrelated audio. In other modes, Studio suggests an active output and lets you confirm the change.
 
@@ -38,21 +40,23 @@ Compatibility and named outputs include all applications playing through that ou
 
 ## Windows · x64
 
-1. Run **MeetingCueStudio-Setup.exe**. It installs for your Windows account, adds Desktop and Start menu shortcuts and includes the .NET desktop runtime. This build has no Authenticode signature. Windows may display an unknown publisher warning. Check the source and SHA-256 in the release before running it.
+1. Run **MeetingCueStudio-Setup.exe**. It installs for your Windows account, adds Desktop and Start menu shortcuts and includes the .NET desktop runtime. This build has no Authenticode signature. Windows may display an unknown publisher warning. Compare the installer’s SHA-256 with the checksum linked above before running it.
 2. Select **English** or **Русский** at the top right. For live answers, add your own [OpenAI project key](https://platform.openai.com/api-keys) once. A funded API account is required. Model access and usage charges depend on your project. Reader preview and the local sound check work offline.
-3. For live answers, select your presentation or script, your reference document, or both. Studio supports DOCX, TXT, MD and PPTX directly. Searchable PDFs require a separate Python installation with PyMuPDF. In a script file, put slide markers such as `— 01 —` on separate lines.
-4. Choose a playback source and set question and answer languages. Get permission before listening. Audio from other tabs of the chosen app can be included. Share only your presentation window. Windows capture exclusion is not guaranteed on all conferencing software.
+3. For live answers, choose **RWI Basketball** or select your presentation or script, your reference document, or both. Studio supports DOCX, TXT, MD and PPTX directly. Searchable PDFs require a separate Python installation with PyMuPDF. In a script file, put slide markers such as `— 01 —` on separate lines.
+4. Choose a playback source. Set question and answer languages in file mode. The RWI session uses English for both. Get permission before listening. Audio from other tabs of the chosen app can be included. Share only your presentation window. Windows capture exclusion is not guaranteed on all conferencing software.
 5. Start listening. Automatic mode waits for a completed question. **F2** requests or reveals an answer, **F6** switches views and **F7** pauses or resumes the reader. Hold **F8** to repeat a question. Exit the session to release these shortcuts. Check important details against the original document.
 
 **What stays on this PC** · Writing, saving and previewing a script work locally. Studio stores your key in Windows Credential Manager and reuses it automatically. The installer contains no shared account, personal files or API credits.
 
-**What goes to OpenAI** · During a live session, Studio sends selected meeting audio, questions, a short conversation history and relevant excerpts from the presentation, script or reference document you selected directly to OpenAI. Audio from questions you repeat with the microphone is also sent to OpenAI.
+**What goes to OpenAI** · During a live session, Studio sends selected meeting audio, questions, a short conversation history and relevant excerpts from the presentation, script or reference document you selected directly to OpenAI. In the RWI session, Studio uses the website brief or your edited copy and keeps your usual documents separate. Audio from questions you repeat with the microphone is also sent to OpenAI.
 
 ## Русский
 
-[**Скачать установщик для Windows**](https://github.com/digsarab112/MeetingCueStudio/releases/latest/download/MeetingCueStudio-Setup.exe)
+[**Скачать установщик для Windows**](https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.exe)
 
-**Новое в 4.3.2** · Теперь Studio использует для ответов текст слайдов или вашей речи. На простой вопрос «Сколько человек участвовало?» достаточно ответить «24 студента». Кнопка микрофона выглядит нажатой, пока вы удерживаете её или выбранную клавишу.
+**Встречи на английском в 4.4.1** · Нажмите **RWI Basketball** рядом с заголовком **Файлы сеанса**. Studio распознаёт вопросы на английском и предлагает короткие ответы на английском от лица разработчика сайта. В суфлёре доступны 17 тем, включая регистрацию, цены, расписание, турниры и вопросы для клуба. Перед встречей проверьте актуальность данных. Нажмите **Изменить заметки**, чтобы сохранить правки локально. Кнопка **Мои файлы** возвращает документы и обычные настройки языков.
+
+**Ответы по слайдам** · Studio использует для ответов текст слайдов или вашей речи. На простой вопрос «Сколько человек участвовало?» достаточно ответить «24 студента». Кнопка микрофона выглядит нажатой, пока вы удерживаете её или выбранную клавишу.
 
 **Перемещение окна** · Перетаскивайте окно за заголовок CUE. При перемещении суфлёра или окна вопросов панель макетов Windows не открывается. Указатель остаётся обычной стрелкой. Настройки мыши в Windows не меняются.
 
@@ -70,7 +74,7 @@ Compatibility and named outputs include all applications playing through that ou
 
 Программа не управляет микрофоном в приложении для звонков. Если он там включён, участники встречи могут вас слышать.
 
-**Обновление с 4.1.** Закройте программу и один раз запустите новый установщик. Настройки, документы и сохранённый ключ API останутся на месте. Начиная с версии 4.2 нажмите **Проверить обновления** в главном окне, затем **Обновить и перезапустить**. Программа проверит подпись сведений о выпуске и контрольную сумму установщика.
+**Установите 4.4.1 вручную.** Закройте Studio, скачайте установщик по ссылке выше и запустите его один раз. Настройки, документы и сохранённый ключ API останутся на месте. Кнопка **Проверить обновления** показывает только выпуски с подписанными сведениями. Версия 4.4.1 доступна по прямой ссылке.
 
 **Google Meet** · Выберите браузер со звонком, например Chrome. Если выбран Telegram, слышно только это приложение. В режиме **Весь звук ПК** программа может автоматически переключиться на активный выход при отсутствии сигнала. В этом режиме могут быть слышны посторонние звуки. В остальных режимах программа предложит выход и дождётся вашего подтверждения.
 
@@ -80,12 +84,12 @@ Compatibility and named outputs include all applications playing through that ou
 
 **Короткие ответы** · Если спрашивают имя, число или дату, Studio старается назвать только нужный факт. Если требуется объяснение, программа отвечает коротко и простыми словами. При уточнении она сразу переходит к новой детали. В разделе **Модели, длина ответа и скорость чтения → Длина ответа** задаётся верхний предел. При первой установке он равен двум предложениям. При обновлении ваш выбор сохранится.
 
-1. Запустите **MeetingCueStudio-Setup.exe**. Среда .NET включена. Программа добавит ярлыки на рабочий стол и в меню «Пуск». Установщик без подписи Authenticode, поэтому Windows может показать предупреждение. Перед запуском проверьте источник и контрольную сумму SHA-256 на странице выпуска.
+1. Запустите **MeetingCueStudio-Setup.exe**. Среда .NET включена. Программа добавит ярлыки на рабочий стол и в меню «Пуск». Установщик без подписи Authenticode, поэтому Windows может показать предупреждение. Перед запуском проверьте источник и контрольную сумму SHA-256 по ссылке в начале страницы.
 2. Для ответов добавьте свой [ключ OpenAI API](https://platform.openai.com/api-keys) один раз. Расходы оплачиваются с баланса вашего проекта. Ключ сохраняется в диспетчере учётных данных Windows. Для просмотра текста и проверки звука ключ не нужен.
-3. Для ответов можно выбрать только презентацию или текст выступления, только работу либо оба источника вместе. Поддерживаются DOCX, TXT, MD и PPTX. Для текстовых PDF нужны Python и PyMuPDF. В файле с текстом выступления укажите номер каждого слайда на отдельной строке, например `— 01 —`.
-4. Выберите приложение со звуком, язык вопросов и язык ответов. Получите согласие участников. Могут быть слышны другие вкладки того же браузера. Показывайте только окно презентации.
+3. Выберите **RWI Basketball** или подключите свои материалы. Можно использовать презентацию, текст выступления, работу или сочетание источников. Поддерживаются DOCX, TXT, MD и PPTX. Для текстовых PDF нужны Python и PyMuPDF. В файле с текстом выступления укажите номер каждого слайда на отдельной строке, например `— 01 —`.
+4. Выберите приложение со звуком. В режиме файлов задайте языки вопросов и ответов. В режиме RWI для обоих используется английский. Получите согласие участников. Могут быть слышны другие вкладки того же браузера. Показывайте только окно презентации.
 5. Ответы появляются автоматически. **F2** запрашивает или показывает ответ, **F6** переключает текст и вопросы, **F7** останавливает и возобновляет прокрутку. Чтобы повторить вопрос своим голосом, удерживайте **F8**. Проверяйте важные факты по оригиналу.
 
 **На компьютере** · Написание, сохранение и предварительный просмотр текста работают локально. Studio хранит ключ в диспетчере учётных данных Windows и автоматически использует его при следующем запуске.
 
-**Что отправляется в OpenAI** · Во время сеанса Studio передаёт напрямую в OpenAI звук из выбранного источника, вопросы, часть предыдущего диалога и подходящие фрагменты выбранной презентации, текста выступления или работы. Записи вопросов, которые вы повторяете через микрофон, также отправляются в OpenAI.
+**Что отправляется в OpenAI** · Во время сеанса Studio передаёт напрямую в OpenAI звук из выбранного источника, вопросы, часть предыдущего диалога и подходящие фрагменты выбранной презентации, текста выступления или работы. В режиме RWI программа использует заметки о сайте или вашу редакцию. Обычные документы остаются отдельно. Записи вопросов, которые вы повторяете через микрофон, также отправляются в OpenAI.
