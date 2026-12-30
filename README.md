@@ -1,6 +1,6 @@
 # Meeting Cue Studio 4.4.1
 
-[**Download the Windows installer**](https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.exe) · [SHA-256](https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.sha256) · [Releases](https://github.com/digsarab112/MeetingCueStudio/releases)
+[**Download the Windows installer**](https://github.com/digsarab112/MeetingCueStudio/releases/download/v4.4.1/MeetingCueStudio-Setup.exe) · [SHA-256](https://github.com/digsarab112/MeetingCueStudio/releases/download/v4.4.1/MeetingCueStudio-Setup.sha256) · [Release notes](https://github.com/digsarab112/MeetingCueStudio/releases/tag/v4.4.1)
 
 Meeting Cue Studio combines a presentation reader with live questions and suggested answers. You can use your slides or speech, a reference document, or both. The interface is available in English and Russian.
 
@@ -52,7 +52,7 @@ Compatibility and named outputs include all applications playing through that ou
 
 ## Русский
 
-[**Скачать установщик для Windows**](https://raw.githubusercontent.com/digsarab112/MeetingCueStudio/71d260b201b35eb8e10e88d29488dda2268dfebf/MeetingCueStudio-Setup.exe)
+[**Скачать установщик для Windows**](https://github.com/digsarab112/MeetingCueStudio/releases/download/v4.4.1/MeetingCueStudio-Setup.exe)
 
 **Встречи на английском в 4.4.1** · Нажмите **RWI Basketball** рядом с заголовком **Файлы сеанса**. Studio распознаёт вопросы на английском и предлагает короткие ответы на английском от лица разработчика сайта. В суфлёре доступны 17 тем, включая регистрацию, цены, расписание, турниры и вопросы для клуба. Перед встречей проверьте актуальность данных. Нажмите **Изменить заметки**, чтобы сохранить правки локально. Кнопка **Мои файлы** возвращает документы и обычные настройки языков.
 
